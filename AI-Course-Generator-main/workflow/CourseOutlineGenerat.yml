@@ -1,0 +1,250 @@
+flowMeta:
+  name: CourseOutlineGenerat
+  description: Course Outline Generator
+  avatarIcon: https://oss-beijing-m8.openstorage.cn/SparkBotProd/icon/common/emojiitem_00_10@2x.png
+  avatarColor: '#FFEAD5'
+  advancedConfig: '{"prologue":{"enabled":true,"inputExample":["","",""]}}'
+  category: 13
+  dslVersion: v1
+flowData:
+  nodes:
+  - id: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    dragging: false
+    selected: false
+    width: 362
+    height: 130
+    position:
+      x: 0
+      y: 29.07617872006425
+    positionAbsolute:
+      x: -654.0491760376599
+      y: 347.2514292101659
+    type: custom
+    data:
+      allowInputReference: false
+      allowOutputReference: true
+      label: Start
+      status: ''
+      nodeMeta:
+        aliasName: Start Node
+        nodeType: Basic Node
+      inputs: [
+        ]
+      outputs:
+      - id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+        name: AGENT_USER_INPUT
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: User input content for the current conversation
+        required: true
+        deleteDisabled: true
+      nodeParam: {
+        }
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/start-node-icon.png
+      description: The starting node of the workflow, used to define business variable information required for process invocation.
+      updatable: false
+  - id: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    dragging: false
+    selected: true
+    width: 362
+    height: 90
+    position:
+      x: 912.8188088675524
+      y: 29.076207241165307
+    positionAbsolute:
+      x: 771.9447207324268
+      y: 405.91986149739034
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: false
+      label: End
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        aliasName: End Node
+        nodeType: Basic Node
+      inputs:
+      - id: 82de2b42-a059-4c98-bffb-b6b4800fcac9
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: 2ebec0ee-acaf-4e6c-b081-d5ee5430eaac
+              nodeId: spark-llm::6251b9d1-93ab-4a87-8ccd-abdc20840047
+              name: output
+            contentErrMsg: ''
+        fileType: ''
+      outputs: [
+        ]
+      nodeParam:
+        template: ''
+        streamOutput: true
+        outputMode: 0
+        templateErrMsg: Value cannot be empty
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/end-node-icon.png
+      description: The ending node of the workflow, used to output the final results after workflow execution.
+      updatable: false
+  - id: spark-llm::6251b9d1-93ab-4a87-8ccd-abdc20840047
+    dragging: false
+    selected: false
+    width: 362
+    height: 148
+    position:
+      x: 456.4094329548773
+      y: 0
+    positionAbsolute:
+      x: -28.189268231460233
+      y: 343.3504680351504
+    type: custom
+    data:
+      allowInputReference: true
+      allowOutputReference: true
+      label: Course Outline Generation
+      labelEdit: false
+      references: [
+        ]
+      status: ''
+      nodeMeta:
+        nodeType: Basic Node
+        aliasName: Large Model
+      inputs:
+      - id: 974b0f80-ebb1-4085-8a44-fe520ac67f93
+        name: input
+        nameErrMsg: ''
+        schema:
+          type: string
+          value:
+            type: ref
+            content:
+              id: 0918514b-72a8-4646-8dd9-ff4a8fc26d44
+              nodeId: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+              name: AGENT_USER_INPUT
+            contentErrMsg: ''
+        fileType: ''
+      outputs:
+      - id: 2ebec0ee-acaf-4e6c-b081-d5ee5430eaac
+        name: output
+        nameErrMsg: ''
+        schema:
+          type: string
+          default: ''
+      nodeParam:
+        maxTokens: 2048
+        topK: 4
+        auditing: default
+        template: |-
+          Please analyze the following elementary school textbook content and generate a complete course outline.
+
+          【Textbook Content】
+          {{input}}
+
+          【Output Requirements】
+          Please strictly output the course outline in the following JSON format without any additional content:
+
+          {
+            "course_title": "Course title (should be attractive and include the topic)",
+            "grade": "Grade level",
+            "subject": "Subject",
+            "total_modules": Total number of modules,
+            "estimated_hours": Estimated total class hours,
+            "modules": [
+              {
+                "module_id": "M001",
+                "title": "Module title (concise and attractive)",
+                "description": "Module description (30-50 words, explaining what will be learned)",
+                "sequence": 1,
+                "duration_minutes": 80,
+                "learning_objectives": [
+                  "Learning objective 1 (specific, student-centered, e.g., 'Students will be able to...')",
+                  "Learning objective 2 (measurable)",
+                  "Learning objective 3 (including knowledge, skills, and affective goals)"
+                ],
+                "key_concepts": [
+                  "Key concept 1",
+                  "Key concept 2",
+                  "Key concept 3"
+                ],
+                "prerequisites": []
+              }
+            ]
+          }
+
+          【Important Notes】
+
+          1. Must output complete, properly formatted JSON
+          2. Do not output any text other than JSON
+          3. Number of modules should be between 3-5
+          4. Each module should have 3-5 learning objectives
+          5. Exactly 3 key concepts required
+          6. course_title should include grade, subject, and topic
+          7. Modules should be logically ordered (from easy to hard, shallow to deep)
+          8. Learning objectives should be appropriate for elementary school level
+
+          Now please generate the course outline:
+        respFormat: 0
+        appId: 680ab54f
+        uid: fa96dc6d-533c-4f09-a6c8-61d336868472
+        enableChatHistoryV2:
+          isEnabled: false
+          rounds: 1
+        templateErrMsg: ''
+        llmId: 243013640
+        domain: anthropic/claude-sonnet-4.5
+        serviceId: anthropic/claude-sonnet-4.5
+        url: https://openrouter.ai/api/v1/chat/completions
+        modelId: 2
+        isThink: false
+        multiMode: false
+        modelName: Claude Sonnet 4.5
+        modelEnabled: true
+        llmIdErrMsg: ''
+        source: openai
+        extraParams:
+          temperature: 1
+        systemTemplate: |-
+          You are an experienced elementary school education expert and curriculum designer, skilled at analyzing textbook content and designing structured teaching outlines.
+          Your tasks:
+          1. Carefully analyze the provided textbook content
+          2. Extract key teaching points
+          3. Design reasonable course module divisions
+          4. Set clear learning objectives for each module
+          5. Output a structured JSON format outline
+          Requirements:
+          - Appropriate for elementary school students' cognitive level
+          - Learning objectives should be specific and measurable
+          - Modules should have logical progression
+          - Strictly follow the specified JSON format
+        setAnswerContentErrMsg: ''
+      retryConfig:
+        customOutput: |-
+          {
+            "output": ""
+          }
+      icon: https://oss-beijing-m8.openstorage.cn/pro-bucket/sparkBot/common/workflow/icon/largeModelIcon.png
+      description: Based on the input prompt, calls the selected large model to respond to the prompt
+      updatable: false
+  edges:
+  - source: spark-llm::6251b9d1-93ab-4a87-8ccd-abdc20840047
+    target: node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    type: customEdge
+    id: reactflow__edge-spark-llm::6251b9d1-93ab-4a87-8ccd-abdc20840047-node-end::cda617af-551e-462e-b3b8-3bb9a041bf88
+    markerEnd:
+      type: arrow
+      color: '#275EFF'
+    data:
+      edgeType: curve
+  - source: node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783
+    target: spark-llm::6251b9d1-93ab-4a87-8ccd-abdc20840047
+    type: customEdge
+    id: reactflow__edge-node-start::d61b0f71-87ee-475e-93ba-f1607f0ce783-spark-llm::6251b9d1-93ab-4a87-8ccd-abdc20840047
+    markerEnd:
+      type: arrow
+      color: '#275EFF'
+    data:
+      edgeType: curve
